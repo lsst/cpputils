@@ -91,7 +91,7 @@ std::size_t hashCombine(std::size_t seed, const T& value, Rest... rest) noexcept
 // WARNING: should not be inline or constexpr; it can cause instantiation-order problems with std::hash<T>
 template <typename InputIterator>
 std::size_t hashIterable(std::size_t seed, InputIterator begin, InputIterator end) noexcept {
-    std::size_t result = 0;
+    std::size_t result = seed;
     for (; begin != end; ++begin) {
         result = hashCombine(result, *begin);
     }
